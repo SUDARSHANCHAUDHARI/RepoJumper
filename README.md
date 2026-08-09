@@ -11,6 +11,13 @@
 
 Fuzzy-find any repo across your tree and open it in an editor / terminal / Finder. Caches the repo list for instant search (refresh with --refresh). Stdlib only.
 
+## Screenshot
+
+<!-- Add a screenshot at docs/screenshot.png, then uncomment:
+<p align="center"><img src="docs/screenshot.png" alt="RepoJumper screenshot" width="640"></p>
+-->
+_Screenshot coming soon._
+
 ## Installation
 
 Clone the private repository, then run the documented commands from its root. Install any dependencies listed under Requirements.
