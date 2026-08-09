@@ -1,12 +1,36 @@
-# RepoJumper
+<h1 align="center">RepoJumper</h1>
 
-Fuzzy-find any repo across your tree and open it in an editor / terminal / Finder.
-Caches the repo list for instant search. Stdlib only.
+<p align="center">Fuzzy-find any repo across your tree and open it in an editor / terminal / Finder</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white" alt="Python 3">
+  <img src="https://img.shields.io/badge/platform-macOS-000000?logo=apple" alt="macOS">
+  <img src="https://img.shields.io/badge/version-1.0-6f42c1" alt="Version 1.0">
+  <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
+</p>
+
+Fuzzy-find any repo across your tree and open it in an editor / terminal / Finder. Caches the repo list for instant search (refresh with --refresh). Stdlib only.
+
+## Usage
 
 ```bash
-python3 repo_jumper.py [query]              # list matching repos
-python3 repo_jumper.py --open [query]       # open top match (default: cursor)
+python3 repo_jumper.py [query]            # list matching repos
+python3 repo_jumper.py --open [query]     # open the top match (editor)
 python3 repo_jumper.py --open query --editor code|cursor|finder|terminal
-python3 repo_jumper.py --refresh            # rebuild the cache
+python3 repo_jumper.py --refresh          # rebuild the repo cache
+python3 repo_jumper.py --about
 ```
-Cache: ~/Library/Application Support/RepoJumper/repos.txt
+
+## Requirements
+
+- Python 3 (standard library only — no dependencies)
+
+## About
+
+**RepoJumper** v1.0 — part of the SudarshanTechLabs Tools collection.
+
+Author: Sudarshan Chaudhari · Company: SudarshanTechLabs  
+© 2026 SudarshanTechLabs. All rights reserved.  
+[sunny.sudarshan@gmail.com](mailto:sunny.sudarshan@gmail.com)
+
+Licensed under the [MIT License](LICENSE).
