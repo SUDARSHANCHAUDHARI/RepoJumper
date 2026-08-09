@@ -11,6 +11,15 @@
 
 Fuzzy-find any repo across your tree and open it in an editor / terminal / Finder. Caches the repo list for instant search (refresh with --refresh). Stdlib only.
 
+## Installation
+
+Clone the private repository, then run the documented commands from its root. Install any dependencies listed under Requirements.
+
+```bash
+git clone https://github.com/SUDARSHANCHAUDHARI/RepoJumper.git
+cd RepoJumper
+```
+
 ## Usage
 
 ```bash
@@ -24,6 +33,10 @@ python3 repo_jumper.py --about
 ## Requirements
 
 - Python 3 (standard library only — no dependencies)
+
+## Tools catalog
+
+Part of the private [SudarshanTechLabs Tools Catalog](https://github.com/SUDARSHANCHAUDHARI/ToolsCatalog), which tracks related utilities and portfolio readiness.
 
 ## About
 
