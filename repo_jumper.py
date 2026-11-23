@@ -39,7 +39,9 @@ def scan():
 
 def load():
     if CACHE.exists():
-        return [l for l in CACHE.read_text().splitlines() if l.strip()]
+        cached = [l for l in CACHE.read_text().splitlines() if l.strip()]
+        if cached:
+            return cached
     return scan()
 
 
@@ -47,7 +49,7 @@ def score(query: str, path: str) -> int:
     """Simple subsequence fuzzy score on the repo's basename + rel path."""
     q = query.lower()
     name = os.path.basename(path).lower()
-    rel = path.lower()
+    rel = os.path.relpath(path, ROOT).lower()
     if not q:
         return 1
     if q == name:
@@ -93,7 +95,7 @@ def main():
     repos = scan() if a.refresh else load()
     if a.refresh and not a.query:
         print(f"  cached {len(repos)} repos"); return
-    hits = matches(a.query, repos)
+    hits = [p for p in matches(a.query, repos) if os.path.isdir(p)]  # drop stale cache entries
     if not hits:
         print(f"  no repos match '{a.query}'"); sys.exit(1)
     if a.open:
