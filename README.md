@@ -20,12 +20,14 @@ _Screenshot coming soon._
 
 ## Installation
 
-Clone the private repository, then run the documented commands from its root. Install any dependencies listed under Requirements.
+Clone the repository, then run the documented commands from its root. Install any dependencies listed under Requirements.
 
 ```bash
 git clone https://github.com/SUDARSHANCHAUDHARI/RepoJumper.git
 cd RepoJumper
 ```
+
+Before the first search, run `--refresh` from the folder that holds your repos. Later searches use that list from anywhere.
 
 ## Usage
 
@@ -33,7 +35,7 @@ cd RepoJumper
 python3 repo_jumper.py [query]            # list matching repos
 python3 repo_jumper.py --open [query]     # open the top match (editor)
 python3 repo_jumper.py --open query --editor code|cursor|finder|terminal
-python3 repo_jumper.py --refresh          # rebuild the repo cache
+python3 repo_jumper.py --refresh          # rebuild the repo cache from the current folder
 python3 repo_jumper.py --about
 ```
 
@@ -43,7 +45,7 @@ python3 repo_jumper.py --about
 
 ## Tools catalog
 
-Part of the private [SudarshanTechLabs Tools Catalog](https://github.com/SUDARSHANCHAUDHARI/ToolsCatalog), which tracks related utilities and portfolio readiness.
+Part of the [SudarshanTechLabs Tools Catalog](https://github.com/SUDARSHANCHAUDHARI/ToolsCatalog), which tracks related utilities and portfolio readiness.
 
 ## About
 

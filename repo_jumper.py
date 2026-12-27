@@ -9,7 +9,7 @@ Usage:
   python3 repo_jumper.py [query]            # list matching repos
   python3 repo_jumper.py --open [query]     # open the top match (editor)
   python3 repo_jumper.py --open query --editor code|cursor|finder|terminal
-  python3 repo_jumper.py --refresh          # rebuild the repo cache
+  python3 repo_jumper.py --refresh          # rebuild the repo cache from the current folder
   python3 repo_jumper.py --about
 """
 import os
@@ -18,16 +18,15 @@ import argparse
 import subprocess
 from pathlib import Path
 
-ROOT = Path.home() / "SUDARSHAN_CODE" / "sudarshan_repos"
 CACHE = Path.home() / "Library" / "Application Support" / "RepoJumper" / "repos.txt"
 PRUNE = {"node_modules", "build", ".gradle", "DerivedData", "Pods", ".next", "dist"}
 ABOUT = ("\n  RepoJumper v1.0\n  Author:  Sudarshan Chaudhari\n  Company: SudarshanTechLabs\n"
-         "  © 2026 SudarshanTechLabs. All rights reserved.\n  sunny.sudarshan@gmail.com\n")
+         "  © 2026 SudarshanTechLabs. MIT License.\n  sunny.sudarshan@gmail.com\n")
 
 
 def scan():
     repos = []
-    for dp, dn, _ in os.walk(ROOT):
+    for dp, dn, _ in os.walk(Path.cwd()):
         if (Path(dp) / ".git").exists():
             repos.append(dp); dn[:] = []; continue
         dn[:] = [d for d in dn if d not in PRUNE and d != ".worktrees"]
@@ -45,11 +44,11 @@ def load():
     return scan()
 
 
-def score(query: str, path: str) -> int:
+def score(query: str, path: str, root: str) -> int:
     """Simple subsequence fuzzy score on the repo's basename + rel path."""
     q = query.lower()
     name = os.path.basename(path).lower()
-    rel = os.path.relpath(path, ROOT).lower()
+    rel = os.path.relpath(path, root).lower()
     if not q:
         return 1
     if q == name:
@@ -65,8 +64,14 @@ def score(query: str, path: str) -> int:
     return 0
 
 
+def common_root(repos: list) -> str:
+    """Deepest folder that holds every cached repo."""
+    return os.path.commonpath(repos) if repos else ""
+
+
 def matches(query: str, repos: list):
-    scored = [(score(query, p), p) for p in repos]
+    root = common_root(repos)
+    scored = [(score(query, p, root), p) for p in repos]
     return [p for s, p in sorted(((s, p) for s, p in scored if s > 0), key=lambda x: -x[0])]
 
 
@@ -101,8 +106,9 @@ def main():
     if a.open:
         open_repo(hits[0], a.editor)
         return
+    root = common_root(repos)
     for p in hits[:20]:
-        print("  " + p.replace(str(ROOT) + "/", ""))
+        print("  " + p.removeprefix(root + "/"))
     if len(hits) > 20:
         print(f"  … +{len(hits)-20} more")
 
